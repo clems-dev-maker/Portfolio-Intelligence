@@ -1,6 +1,7 @@
 # Checklist avant publication
 
-- [ ] Choisir explicitement une licence et ajouter LICENSE ; vérifier droits sur le code et sources tierces.
+- [x] Décision du titulaire : publication sans licence publique de réutilisation.
+- [ ] Vérifier les droits sur le code et les ressources tierces.
 - [ ] Revoir le code, les captures et tout historique Git ; ne jamais publier de données réelles.
 - [ ] Exécuter CI Windows/Linux/macOS et examiner les résultats, y compris les tests ignorés.
 - [ ] Vérifier les dépendances avec pip-audit ; traiter les alertes, sans les masquer.
@@ -95,18 +96,24 @@ pour les résultats détaillés de la qualification.
 - [ ] Compatibilité Windows avec Python 3.14.6.
 - [ ] Installation dans un environnement virtuel vierge.
 - [ ] Vérification de la cohérence des dépendances.
-- [ ] Validation fonctionnelle de l'interface graphique Windows.
-- [ ] Importation et analyse des données.
-- [ ] Génération des rapports Excel et PDF.
+- [x] Validation fonctionnelle de l'interface graphique Windows.
+- [x] Importation et analyse des données.
+- [x] Génération des rapports Excel et PDF.
 - [ ] Validation du test de sécurité des liens symboliques sous Linux WSL 2.
-- [ ] Vérification des règles d'exclusion Git.
+- [x] Vérification des règles d'exclusion Git.
 - [ ] Contrôle d'intégrité des sauvegardes documentaires.
+
+- [x] Tests Windows : 351 réussis, 1 ignoré, aucun échec.
+- [x] Deux scénarios de démonstration validés.
+- [x] Analyse réelle et séparation des exports validées localement.
+- [x] Premier commit issu de l'archive initiale auditée.
 
 ### Contrôles finaux avant publication
 
 - [ ] Finaliser la revue documentaire.
 - [ ] Effectuer la revue humaine de confidentialité.
-- [ ] Vérifier les droits et choisir explicitement une licence.
+- [x] Choix de publication sans licence publique confirmé.
+- [ ] Vérifier les droits et obligations relatifs aux composants tiers.
 - [ ] Régénérer l'archive source définitive.
 - [ ] Vérifier l'intégrité CRC et SHA-256 de l'archive.
 - [ ] Exécuter privacy-audit et release-audit.

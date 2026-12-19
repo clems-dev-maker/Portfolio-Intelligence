@@ -125,7 +125,8 @@ sont documentés dans [FINAL_QUALIFICATION.md](FINAL_QUALIFICATION.md).
 - [ ] Finaliser la revue humaine de confidentialité.
 - [ ] Régénérer et auditer l'archive source.
 - [ ] Vérifier le contenu et l'historique Git.
-- [ ] Préparer le premier commit.
+- [x] Créer le premier commit local à partir de l'archive initiale auditée.
+- [x] Confirmer le choix de publication sans licence publique.
 - [ ] Valider l'intégration continue sur GitHub.
 - [ ] Publier officiellement la version v3.0.54.1.
 - [ ] Intégrer le projet au portfolio professionnel React.

@@ -12,7 +12,7 @@ Ce projet de démonstration technique met en pratique des compétences en dével
 
 - Version : 3.0.54.1
 - Interface graphique : PySide6 / Qt
-- Qualification Windows précédente (3.0.54, 18 décembre 2026) : 345 tests réussis, 1 ignoré ; v3.0.54.1 à valider
+- Qualification Windows (v3.0.54.1, 19 décembre 2026) : 351 tests réussis, 1 ignoré, aucun échec.
 - Qualification Linux de la v3.0.54.1 : voir [résultats détaillés](docs/FINAL_QUALIFICATION.md)
 - Intégration continue : workflow GitHub Actions préparé, validation distante en attente
 - Publication : revue humaine finale requise
@@ -402,13 +402,13 @@ Ce projet illustre plusieurs domaines du développement logiciel :
 
 ## Licence
 
-Aucune licence publique n'est accordée à ce stade.
+© 2026 Clément Cathala. Tous droits réservés sur les éléments originaux du projet.
 
-Le titulaire des droits doit choisir une licence et vérifier les droits de redistribution avant publication.
+Aucune licence publique de réutilisation n'est accordée.
 
-Consulter la [checklist de publication](docs/RELEASE_CHECKLIST.md).
+Le code source est présenté à des fins de démonstration professionnelle.
 
----
+Les droits et obligations relatifs aux composants tiers doivent être respectés.
 
 **Portfolio Intelligence v3.0.54.1**
 

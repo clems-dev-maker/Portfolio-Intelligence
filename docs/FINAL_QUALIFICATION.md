@@ -1,4 +1,4 @@
-# Qualification v3.0.54.1 — 18 décembre 2026
+# Qualification v3.0.54.1 — 18 et 19 décembre 2026
 
 Correctif de publication issu de la revue ciblée du code v3.0.54. Le nom d’archive est dérivé de la version du paquet dans le générateur et la CI. Les commandes d’audit ne chargent plus les configurations locales. Le point d’entrée `python -m portfolio_intelligence` propage les codes de retour. Les schémas privés et les calculs financiers restent inchangés.
 
@@ -22,7 +22,42 @@ Une revue ciblée des 150 fichiers publics a identifié un nom d'archive obsolè
 
 Le test graphique est ignoré car PySide6 n'est pas installé dans cet environnement. Un avertissement de dépréciation d'un plugin pytest de l'environnement a été observé. Les contrôles de couverture portent sur le paquet dans le processus pytest ; les tests en sous-processus contrôlent également le comportement de la CLI. Les comparaisons des rapports portent sur les valeurs et le texte, pas sur leur rendu graphique.
 
-La qualification Windows de la v3.0.54.1, l’exécution distante de la matrice CI, la revue du contenu du dépôt neuf et le choix de la licence demeurent à effectuer avant publication.
+## Qualification Windows — 19 décembre 2026
+
+| Contrôle | Résultat |
+|---|---|
+| Tests automatisés réussis | 351 |
+| Tests ignorés | 1 |
+| Tests en échec | 0 |
+| Interface graphique Windows | Validée |
+| Première analyse de démonstration | Validée |
+| Seconde analyse de démonstration | Validée |
+| Comparaison numérique des rapports fictifs | Aucun écart numérique observé |
+| Chargement des configurations privées | Validé localement |
+| Analyse des données réelles | Validée localement par le titulaire |
+| Séparation des exports réels et fictifs | Vérifiée |
+| Archive source initiale | 151 fichiers |
+| Audit automatisé de confidentialité | Aucun signal détecté |
+| Manifeste initial | Conforme |
+| Concordance archive et index Git initial | Vérifiée |
+| Premier commit Git | Réalisé |
+
+Les données financières personnelles et les rapports réels
+restent dans l'environnement privé du titulaire.
+
+La validation des analyses réelles a été effectuée localement
+par le titulaire, sans comparaison indépendante de leurs résultats.
+
+Le titulaire a choisi de publier le projet sans accorder
+de licence publique de réutilisation.
+
+La revue finale du contenu, la vérification des droits
+relatifs aux composants tiers, la validation distante de
+GitHub Actions et le nouvel audit après les modifications
+documentaires restent nécessaires avant publication.
+
+Les contrôles réalisés ne constituent pas une garantie
+absolue de confidentialité ni une certification financière.
 
 ## Historique
 
