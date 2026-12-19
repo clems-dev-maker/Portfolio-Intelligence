@@ -1,0 +1,14 @@
+# Portfolio Intelligence v3.0.52
+# Environnement de reference : Python 3.14.6
+# Windows 64 bits
+# Dependances principales validees localement
+
+pandas==2.3.3
+numpy==2.3.5
+openpyxl==3.1.5
+pypdf==5.9.0
+pdfplumber==0.11.9
+matplotlib==3.10.8
+PySide6==6.12.1
+reportlab==4.4.9
+pytest==9.0.2

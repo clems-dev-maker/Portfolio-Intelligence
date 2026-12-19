@@ -1,0 +1,76 @@
+
+# ============================================================
+# Portfolio Intelligence v3.0.54.1
+# Git exclusions and confidentiality protection
+# ============================================================
+
+# --- Personal and financial data ---
+data/
+private_data/
+credentials/
+secrets/
+transactions.csv
+valeur_nette.csv
+valeur_nette.pdf
+rapport_portefeuille*.xlsx
+rapport_portefeuille*.pdf
+pont_valorisation*.csv
+audit_positions*.csv
+
+# --- Generated reports and exports ---
+/exports/
+/reports/
+/output/
+/outputs/
+/logs/
+/audits/
+*.log
+
+# --- Local databases ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Python virtual environments ---
+.venv*/
+venv/
+
+# --- Python caches and build artifacts ---
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+/build/
+/dist/
+
+# --- Tests and code quality ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- Environment variables and secrets ---
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# --- Archives and release artifacts ---
+*.zip
+*.lock
+release_manifest*.json
+
+# --- Operating system files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Temporary files ---
+*.tmp
+*.bak
+*.swp
+~$*
