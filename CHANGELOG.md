@@ -8,6 +8,20 @@
 - Documentation des appels réseau facultatifs et de la qualification de la v3.0.54 ; tests ciblés de non-régression.
 - Aucun changement des formules financières ou des schémas privés.
 
+- Renforcement de la sécurité des dépendances avant publication :
+  setuptools >= 84.1.0 et Pillow >= 13.0.0.
+- Version minimale de Python relevée à 3.11.
+- Première exécution CI : 9 jobs réussis et 3 échecs liés
+  à l'audit de setuptools sous Python 3.11.
+- Qualification locale du 19 décembre 2026 sous Windows
+  et Python 3.14.6 : 351 tests réussis, 1 test ignoré
+  (liens symboliques indisponibles), aucun échec.
+- Audit local pip-audit : aucune vulnérabilité connue
+  détectée dans les dépendances figées.
+- Génération des données synthétiques et des rapports
+  Excel et PDF validée.
+- Nouvelle validation CI multiplateforme requise après correction.
+
 ## 3.0.54 — Externalisation des heuristiques historiques
 
 - Règles nominatives et domaines documentaires externalisés vers une configuration locale exclue des archives.

@@ -119,14 +119,21 @@ Effectuer l'installation depuis un dossier neuf contenant les sources contrôlé
 
 ### Windows — Git Bash
 
-Python 3.11 ou 3.12 recommandé dans la documentation initiale. Python 3.14.6 a également fait l'objet d'une qualification locale.
+Python 3.11 minimum. Python 3.10 n'est plus pris en charge afin de
+permettre l'utilisation des versions correctives de Pillow.
+
+La matrice CI cible Python 3.11, 3.12, 3.13 et 3.14 sous Linux,
+Windows et macOS. Une qualification locale sous Windows avec
+Python 3.14.6 a été réalisée le 19 décembre 2026 après le
+renforcement des exigences de sécurité des dépendances.
 
 ```bash
 python --version
 python -m venv .venv
 source .venv/Scripts/activate
-python -m pip install -r requirements.txt
-python -m pip install -e .
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt "setuptools>=84.1.0" wheel
+python -m pip install --no-build-isolation --no-deps -e .
 python -m pip check
 ```
 
@@ -140,8 +147,9 @@ Avec Python 3.14.6 disponible :
 python --version
 python -m venv .venv
 source .venv/Scripts/activate
-python -m pip install -r requirements.txt -c constraints-py314.txt
-python -m pip install -e . -c constraints-py314.txt
+python -m pip install -c constraints-py314.txt pip
+python -m pip install -r requirements.txt -c constraints-py314.txt "setuptools>=84.1.0" wheel
+python -m pip install --no-build-isolation --no-deps -e .
 python -m pip check
 ```
 
@@ -169,7 +177,7 @@ Avec Python 3.11 et son module venv disponibles :
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt setuptools wheel
+python -m pip install -r requirements.txt "setuptools>=84.1.0" wheel
 python -m pip install --no-build-isolation --no-deps -e .
 python -m pip check
 ```

@@ -322,7 +322,34 @@ Examiner les alertes pip-audit sans les masquer.
 
 Tester l'interface Windows manuellement.
 
-La matrice CI distante n'a pas encore été exécutée.
+### Qualification du 19 décembre 2026 — v3.0.54.1
+
+Première exécution de la matrice GitHub Actions :
+
+- 12 configurations exécutées.
+- 9 jobs réussis.
+- 3 jobs en échec lors de l'audit des dépendances
+  sous Python 3.11 (setuptools).
+
+Mesures correctives :
+
+- setuptools >= 84.1.0.
+- Pillow >= 13.0.0.
+- Python 3.11 minimum.
+
+Qualification locale après correction :
+
+- Windows avec Python 3.14.6.
+- setuptools 84.2.1 et Pillow 13.0.0.
+- 351 tests réussis, 1 ignoré, aucun échec.
+- pip check : aucune dépendance incompatible détectée.
+- pip-audit : aucune vulnérabilité connue détectée
+  dans le relevé complet des dépendances.
+- Génération des données synthétiques validée.
+- Export des rapports Excel et PDF validé.
+
+Une nouvelle exécution complète de la matrice CI
+est requise avant publication.
 
 ## 10. Licence
 

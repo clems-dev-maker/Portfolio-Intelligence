@@ -24,15 +24,19 @@ python main.py manifest-verify --file Portfolio_Intelligence_v3_0_54_1_source.zi
 `constraints-local.txt` est un relevé des dépendances directes disponibles dans l’environnement de validation Linux, pas un lock complet ni une recommandation de sécurité. PySide6 absent de cet environnement. Pour chaque plateforme et version Python, créer un environnement vierge, installer les dépendances, tester, puis produire un relevé complet :
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install -e .
-python -m pytest -q -rs -W default
-python -m pip freeze --exclude-editable > requirements-platform.lock
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt "setuptools>=84.1.0" wheel
+python -m pip freeze --all > ../requirements-platform.lock
+python -m pip install --no-build-isolation --no-deps -e .
+python -m pip check
+QT_QPA_PLATFORM=offscreen MPLBACKEND=Agg python -m pytest -q -rs -W default
 python -m pip install pip-audit
-python -m pip_audit -r requirements-platform.lock
+python -m pip_audit -r ../requirements-platform.lock
 ```
 
-Réinstaller le relevé dans un second environnement et retester. Les relevés peuvent contenir des URL privées : les relire avant partage. Un audit sans alerte ne garantit pas l’absence de vulnérabilités. Les workflows utilisent des tags d’actions ; leur verrouillage par SHA vérifié reste à effectuer.
+Réinstaller le relevé dans un second environnement et retester. Les relevés peuvent contenir des URL privées : les relire avant partage. Un audit sans alerte ne garantit pas l’absence de vulnérabilités. Le workflow CI utilise des références d'actions
+verrouillées par SHA complet, vérifiées auprès
+des dépôts officiels.
 
 ## v3.0.48 — Rejeu des dépendances
 
