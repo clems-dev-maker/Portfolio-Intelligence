@@ -20,7 +20,24 @@
   détectée dans les dépendances figées.
 - Génération des données synthétiques et des rapports
   Excel et PDF validée.
-- Nouvelle validation CI multiplateforme requise après correction.
+- Seconde exécution CI du 19 décembre 2026 (commit `7917245`) :
+  12 jobs réussis sur 12, 352 tests réussis par configuration,
+  aucun test ignoré ni en échec (Ubuntu, Windows et macOS,
+  Python 3.11 à 3.14).
+- Audits des dépendances résolues dans cette seconde CI :
+  aucune vulnérabilité connue détectée dans les 12 relevés.
+- Concordance vérifiée entre l'archive source de 151 fichiers
+  et le contenu du commit `7917245`.
+- Revue du 20 décembre 2026 : audit automatisé des trois commits
+  de l'historique du dépôt neuf sans signal détecté ; examen
+  des différences des deux derniers commits, des métadonnées
+  Git et des journaux des deux exécutions CI.
+- Revue technique des composants tiers : inventaire des licences,
+  recherche ciblée de bibliothèques embarquées et de provenance ;
+  aucun signal non résolu dans ce périmètre, sans certification juridique.
+- Actualisation documentaire avant première publication publique ;
+  nouvelle qualification des livrables et autorisation manuelle
+  encore requises. Aucun changement fonctionnel ni du workflow.
 
 ## 3.0.54 — Externalisation des heuristiques historiques
 

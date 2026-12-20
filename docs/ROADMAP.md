@@ -107,26 +107,35 @@ La version v3.0.54.1 constitue la version candidate
 Les travaux de qualification portent sur :
 
 - La validation fonctionnelle sous Windows.
-- La compatibilité avec Python 3.14.
-- La qualification complémentaire sous Linux (WSL2).
+- La compatibilité avec Python 3.11 à 3.14 dans la matrice CI et avec Python 3.14.6 sous Windows en local.
+- La qualification Linux historique (WSL 2) et la qualification distante Ubuntu, à distinguer.
 - La reproductibilité de l'installation.
 - Les tests automatisés de non-régression.
 - La sécurité et la confidentialité des données.
 - L'intégrité des archives de distribution.
-- La préparation de l'intégration continue multiplateforme.
+- La mise en place et la qualification de l'intégration continue multiplateforme.
 - La cohérence de la documentation technique.
 
 Les résultats et les limites de la qualification
 sont documentés dans [FINAL_QUALIFICATION.md](FINAL_QUALIFICATION.md).
 
-## Prochaines étapes
+## Prochaines étapes — état au 20 décembre 2026
 
-- [ ] Finaliser la revue documentaire.
-- [ ] Finaliser la revue humaine de confidentialité.
-- [ ] Régénérer et auditer l'archive source.
-- [ ] Vérifier le contenu et l'historique Git.
 - [x] Créer le premier commit local à partir de l'archive initiale auditée.
-- [x] Confirmer le choix de publication sans licence publique.
-- [ ] Valider l'intégration continue sur GitHub.
+- [x] Confirmer le choix de publication sans licence publique de réutilisation sur les éléments originaux.
+- [x] Valider l'intégration continue sur GitHub au commit `7917245` : 12/12 jobs réussis et 352 tests réussis par configuration.
+- [x] Examiner les audits de dépendances de la CI et corriger les alertes initiales.
+- [x] Effectuer la revue ciblée de confidentialité des trois commits existants et des journaux des deux CI.
+- [x] Réaliser la revue technique des composants tiers dans le périmètre des sources, sans certification juridique.
+- [x] Approuver le périmètre de qualification locale et contrôler la sauvegarde documentaire.
+- [ ] Finaliser et relire la documentation.
+- [ ] Régénérer et auditer l'archive source définitive ; vérifier son CRC, SHA-256, manifeste et sa concordance avec Git.
+- [ ] Examiner le diff et l'historique finaux, les captures destinées au public et toute nouvelle exécution CI.
+- [ ] Obtenir l'autorisation explicite de passage en public.
 - [ ] Publier officiellement la version v3.0.54.1.
 - [ ] Intégrer le projet au portfolio professionnel React.
+
+### Maintenance envisagée après publication
+
+- Actualiser les actions GitHub signalées comme ciblant Node.js 20, avec références SHA vérifiées et requalification.
+- Envisager un audit périodique des dépendances si le titulaire le souhaite. Aucun déclenchement périodique n'est ajouté dans la présente version.

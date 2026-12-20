@@ -14,8 +14,9 @@ Ce projet de démonstration technique met en pratique des compétences en dével
 - Interface graphique : PySide6 / Qt
 - Qualification Windows (v3.0.54.1, 19 décembre 2026) : 351 tests réussis, 1 ignoré, aucun échec.
 - Qualification Linux de la v3.0.54.1 : voir [résultats détaillés](docs/FINAL_QUALIFICATION.md)
-- Intégration continue : workflow GitHub Actions préparé, validation distante en attente
-- Publication : revue humaine finale requise
+- Intégration continue : 12 jobs sur 12 réussis le 19 décembre 2026 (commit `7917245`), 352 tests réussis par configuration, aucun ignoré ni échec.
+- Audit des dépendances de cette CI : aucune vulnérabilité connue détectée dans les 12 relevés audités.
+- Publication : revue du contenu initial et des journaux CI effectuée ; contrôles de livraison de la documentation actualisée et autorisation finale encore requis.
 
 ## Fonctionnalités
 
@@ -157,7 +158,7 @@ Le fichier de contraintes fixe les versions des dépendances directes sélection
 
 ### Linux — Ubuntu / WSL 2
 
-Configuration locale testée : Ubuntu 22.04.3 LTS avec Python 3.11.9, sur un système de fichiers natif ext4.
+Configuration locale testée lors de la qualification historique v3.0.52 : Ubuntu 22.04.3 LTS avec Python 3.11.9, sur un système de fichiers natif ext4. La CI Ubuntu de la v3.0.54.1 a été validée séparément ; elle ne constitue pas une nouvelle qualification locale WSL 2.
 
 #### Prérequis système
 
@@ -211,7 +212,7 @@ Les deux autres CSV de démonstration sont destinés aux onglets indépendants.
 
 Ne jamais mélanger données personnelles et données fictives.
 
-L'interface graphique a été validée manuellement sous Windows. La qualification Linux présentée dans ce document concerne les tests automatisés en mode hors écran.
+L'interface graphique a été validée manuellement sous Windows. Les qualifications automatisées distantes utilisent le mode hors écran ; elles ne constituent pas une validation visuelle interactive de l'interface sous Linux ou macOS.
 
 ### Utilisation sans interface graphique
 
@@ -237,7 +238,22 @@ QT_QPA_PLATFORM=offscreen MPLBACKEND=Agg python -m pytest -q -rs -W default
 
 ## Résultats de qualification locale
 
-Campagnes de tests réalisées le 10 décembre 2026.
+### Version actuelle v3.0.54.1 — Windows, 19 décembre 2026
+
+| Indicateur | Qualification locale après correction des dépendances |
+|---|---|
+| Python | 3.14.6 |
+| Installation en environnement vierge | Validée |
+| Cohérence des dépendances | Validée |
+| Tests réussis | 351 |
+| Tests ignorés | 1 (liens symboliques indisponibles) |
+| Tests en échec | 0 |
+| Audit des dépendances figées | Aucune vulnérabilité connue détectée |
+| Interface graphique Windows et rapports fictifs | Validés localement |
+
+### Qualification historique v3.0.52
+
+Campagnes de tests réalisées le 10 décembre 2026. Ces résultats historiques ne doivent pas être confondus avec ceux de la v3.0.54.1.
 
 | Indicateur | Windows | Linux |
 |---|---|---|
@@ -277,15 +293,15 @@ Consulter le [rapport complet de qualification](docs/FINAL_QUALIFICATION.md) pou
 
 ## Intégration continue
 
-Le workflow GitHub Actions prévoit une matrice de douze configurations.
+Le workflow GitHub Actions exécute une matrice de douze configurations.
 
-| Système | Versions Python prévues |
-|---|---|
-| Ubuntu | 3.11, 3.12, 3.13, 3.14 |
-| Windows | 3.11, 3.12, 3.13, 3.14 |
-| macOS | 3.11, 3.12, 3.13, 3.14 |
+| Système | Versions Python validées par la CI du 19 décembre 2026 | Jobs réussis |
+|---|---|---|
+| Ubuntu | 3.11, 3.12, 3.13, 3.14 | 4/4 |
+| Windows | 3.11, 3.12, 3.13, 3.14 | 4/4 |
+| macOS | 3.11, 3.12, 3.13, 3.14 | 4/4 |
 
-Le workflow prévoit notamment :
+Le workflow réalise notamment :
 
 - Installation des dépendances.
 - Enregistrement des versions résolues.
@@ -299,9 +315,21 @@ Le workflow prévoit notamment :
 - Vérification du manifeste.
 - Audit des vulnérabilités des dépendances avec pip-audit.
 
-**Statut :** la matrice CI distante n'a pas encore été exécutée et validée.
+**Résultats au 19 décembre 2026 :**
 
-Les résultats locaux ne doivent pas être assimilés à une validation des douze configurations GitHub Actions.
+| Contrôle | Première CI | Seconde CI après correction (commit `7917245`) |
+|---|---|---|
+| Jobs réussis | 9/12 | 12/12 |
+| Tests réussis par configuration | 352 | 352 |
+| Tests ignorés / en échec par configuration | 0 / 0 | 0 / 0 |
+| Cohérence des dépendances | 12/12 | 12/12 |
+| Audits pip-audit sans vulnérabilité connue détectée | 9/12 | 12/12 |
+| Audits automatisés de confidentialité sans signal | 12/12 | 12/12 |
+| Contrôles ZIP et manifestes conformes | 12/12 | 12/12 |
+
+La première CI a échoué sur trois audits de setuptools sous Python 3.11. La seconde a réussi après les corrections de dépendances, en 4 min 43 s selon le récapitulatif GitHub Actions. Les deux journaux ont été examinés le 20 décembre 2026 ; aucun signal de divulgation n'a été identifié dans les recherches effectuées. Les avertissements d'infrastructure et de dépréciation non bloquants sont documentés dans le [rapport de qualification](docs/FINAL_QUALIFICATION.md).
+
+Ces résultats sont ceux du code testé au commit `7917245`, et non une garantie de compatibilité avec toutes les configurations futures. Les tests sont déclenchés par les événements prévus dans le workflow (push, pull request selon les règles du dépôt, ou déclenchement manuel) ; aucune exécution permanente ou périodique n'est configurée. La documentation actualisée doit encore être contrôlée avec l'archive et le commit de livraison définitifs.
 
 ## Confidentialité des données
 
@@ -374,7 +402,7 @@ Toute modification des sources ou de la documentation nécessite de renouveler l
 | Document | Description |
 |---|---|
 | [Architecture](docs/ARCHITECTURE.md) | Architecture logicielle |
-| [Qualification finale](docs/FINAL_QUALIFICATION.md) | Résultats des qualifications locales |
+| [Qualification finale](docs/FINAL_QUALIFICATION.md) | Résultats des qualifications locales, de la CI et de la revue de publication |
 | [Checklist de publication](docs/RELEASE_CHECKLIST.md) | Contrôles avant publication |
 | [Sécurité](SECURITY.md) | Politique de sécurité |
 | [Audit de sécurité v3.4.6](docs/SECURITY_AUDIT_v346.md) | Documentation d'audit historique |
@@ -397,7 +425,7 @@ Ce projet illustre plusieurs domaines du développement logiciel :
 - Gestion des dépendances et des environnements virtuels.
 - Sécurité applicative et confidentialité.
 - Contrôle d'intégrité des livrables.
-- Préparation de pipelines d'intégration continue.
+- Mise en place et qualification d'un pipeline d'intégration continue multiplateforme.
 
 ## Limites du projet
 
@@ -405,7 +433,7 @@ Ce projet illustre plusieurs domaines du développement logiciel :
 - Les simulations Monte Carlo reposent sur des hypothèses et ne prédisent pas les performances futures.
 - Les contraintes locales ne constituent pas un verrou multiplateforme complet.
 - Les CSV bruts doivent être importés comme texte dans les tableurs.
-- La compatibilité avec toutes les configurations de la matrice CI reste à vérifier.
+- Les douze configurations de la matrice CI ont été validées au 19 décembre 2026 ; les mises à jour logicielles et les environnements non testés peuvent nécessiter une nouvelle qualification.
 - L'application ne constitue pas un service de conseil financier.
 
 ## Licence
@@ -416,7 +444,7 @@ Aucune licence publique de réutilisation n'est accordée.
 
 Le code source est présenté à des fins de démonstration professionnelle.
 
-Les droits et obligations relatifs aux composants tiers doivent être respectés.
+Les droits et obligations relatifs aux composants tiers doivent être respectés. La politique de copyright vise les éléments originaux du projet, et non les bibliothèques tierces, qui conservent leurs propres licences. La publication envisagée porte sur les sources du projet et non sur la redistribution des environnements Python ou de bibliothèques compilées. La revue technique des dépendances et des composants tiers est décrite dans le [rapport de qualification](docs/FINAL_QUALIFICATION.md). Elle ne constitue pas une certification juridique.
 
 **Portfolio Intelligence v3.0.54.1**
 

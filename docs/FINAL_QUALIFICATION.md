@@ -1,4 +1,4 @@
-# Qualification v3.0.54.1 — 18 et 19 décembre 2026
+# Qualification v3.0.54.1 — 18, 19 et 20 décembre 2026
 
 Correctif de publication issu de la revue ciblée du code v3.0.54. Le nom d’archive est dérivé de la version du paquet dans le générateur et la CI. Les commandes d’audit ne chargent plus les configurations locales. Le point d’entrée `python -m portfolio_intelligence` propage les codes de retour. Les schémas privés et les calculs financiers restent inchangés.
 
@@ -51,15 +51,115 @@ par le titulaire, sans comparaison indépendante de leurs résultats.
 Le titulaire a choisi de publier le projet sans accorder
 de licence publique de réutilisation.
 
-La revue finale du contenu, la vérification des droits
-relatifs aux composants tiers, la validation distante de
-GitHub Actions et le nouvel audit après les modifications
-documentaires restent nécessaires avant publication.
+Au moment de la qualification locale initiale, la revue du contenu, des droits et de la CI distante restait à effectuer. Les résultats ultérieurs sont consignés ci-dessous. La nouvelle archive après la mise à jour documentaire doit encore être contrôlée.
 
 Les contrôles réalisés ne constituent pas une garantie
 absolue de confidentialité ni une certification financière.
 
-## Historique
+## Intégration continue et correction des dépendances — 19 décembre 2026
+
+### Première CI et qualification locale après correction
+
+Première exécution de la matrice GitHub Actions :
+
+- 12 configurations exécutées.
+- 9 jobs réussis.
+- 3 jobs en échec lors de l'audit des dépendances
+  sous Python 3.11 (setuptools).
+
+Mesures correctives :
+
+- setuptools >= 84.1.0.
+- Pillow >= 13.0.0.
+- Python 3.11 minimum.
+
+Qualification locale après correction :
+
+- Windows avec Python 3.14.6.
+- setuptools 84.2.1 et Pillow 13.0.0.
+- 351 tests réussis, 1 ignoré, aucun échec.
+- pip check : aucune dépendance incompatible détectée.
+- pip-audit : aucune vulnérabilité connue détectée
+  dans le relevé complet des dépendances.
+- Génération des données synthétiques validée.
+- Export des rapports Excel et PDF validé.
+
+
+### Seconde CI — commit `7917245`
+
+Seconde exécution (CI #2) déclenchée par le push de `7917245` sur `main` ; statut Success, durée totale 4 min 43 s, selon le [récapitulatif GitHub Actions](https://github.com/clems-dev-maker/Portfolio-Intelligence/actions/runs/50519905977).
+
+| Système | Python | Jobs réussis | Tests pytest réussis par job | Ignorés / échecs pytest par job | Audits pip-audit sans vulnérabilité connue détectée |
+|---|---|---|---|---|---|
+| Ubuntu | 3.11, 3.12, 3.13, 3.14 | 4/4 | 352 | 0 / 0 | 4/4 |
+| Windows | 3.11, 3.12, 3.13, 3.14 | 4/4 | 352 | 0 / 0 | 4/4 |
+| macOS | 3.11, 3.12, 3.13, 3.14 | 4/4 | 352 | 0 / 0 | 4/4 |
+| Total | 12 configurations | 12/12 | 352 par configuration | 0 / 0 par configuration | 12/12 |
+
+Pour chacun des douze jobs de cette seconde CI, les journaux confirment la réussite de la vérification des dépendances, la génération et l'analyse des données fictives, l'intégrité ZIP, l'audit automatisé de confidentialité (`AUCUN_SIGNAL_DETECTE (revue humaine requise)`), le contrôle de livraison (`REVUE_HUMAINE_REQUISE`) et la conformité du manifeste. Les douze audits des relevés résolus indiquent qu'aucune vulnérabilité connue n'a été trouvée.
+
+Les tests en mode hors écran ne certifient pas le rendu interactif sous les trois systèmes. Le test de lien symbolique ignoré dans la qualification locale Windows n'a pas entraîné de test ignoré dans la CI ; les journaux pytest synthétiques ne portent pas de résultat individuel par test. La qualification WSL 2 locale documentée historiquement concerne la v3.0.52.
+
+### Avertissements et limites
+
+- Avertissement de dépréciation Node.js 20 pour les actions GitHub épinglées ; les jobs ont réussi. L'actualisation des actions vers des versions adaptées reste un sujet de maintenance à requalifier, sans modification du workflow dans cette mise à jour documentaire.
+- Avertissements de dépréciation `punycode` dans les journaux et notices de capacité des runners macOS arm64.
+- Avertissement `venv` de résolution de chemin sous Windows lors de l'audit Python 3.11 ; l'audit a abouti.
+- Ces observations ne démontrent ni l'absence de vulnérabilités inconnues ni une certification exhaustive de sécurité. Le code et les dépendances résolues correspondent à cette exécution précise.
+
+## Revue préalable à la publication — 20 décembre 2026
+
+### Intégrité, confidentialité et historique Git
+
+| Contrôle | Résultat et périmètre |
+|---|---|
+| ZIP source correspondant à `7917245` | 151 fichiers ; aucun manquant, supplémentaire, dupliqué ou différent du contenu de HEAD ; CRC réussi, manifeste conforme |
+| État Git après le push de `7917245` | main et origin/main sur le même commit ; répertoire de travail sans modification signalée |
+| Historique Git du dépôt neuf | Trois commits : `d484ec5`, `be02e7c`, `7917245` |
+| Recherche historique ciblée des dossiers data et private_data | Aucun résultat dans l'historique examiné |
+| Audit automatisé des trois instantanés Git reconstruits à partir des blobs | 151 fichiers par commit, aucun signal détecté ; revue humaine requise |
+| Revue humaine ciblée | Revue initiale du contenu rapportée par le titulaire ; différences des deux derniers commits et métadonnées Git examinées |
+| Journaux GitHub Actions | Deux ZIP intègres, 48 fichiers dont 24 journaux de jobs, 15 161 lignes parcourues ; revue ciblée sans signal identifié |
+
+Le premier essai d'audit historique, à partir de `git archive`, signalait les entrées de répertoires (`PATH_FORBIDDEN`). La reconstruction des archives depuis les fichiers suivis de chaque commit a permis de contrôler les contenus sans ces entrées, sans modifier l'historique. Les métadonnées examinées utilisent l'adresse de non-réponse de GitHub pour l'auteur et le committer.
+
+Les journaux CI des deux exécutions sont conservés à titre de preuve hors dépôt. Les 24 jobs ont exécuté les 352 tests pytest sans échec ni test ignoré ; seuls trois audits de dépendances ont échoué dans la première CI. Les commandes de démonstration utilisent les fichiers fictifs. La recherche d'indices de données financières personnelles, de secrets apparents et de chemins privés n'a pas identifié de signal ; les jetons et en-têtes d'authentification repérés sont masqués dans les journaux. Les contrôles ciblés et le masquage ne garantissent pas une confidentialité absolue. Les données réelles et exports privés restent exclus du périmètre de publication.
+
+### Revue technique des composants tiers
+
+Le titulaire confirme qu'à sa connaissance, aucune portion de code de projet tiers n'a été directement incorporée en dehors de l'utilisation habituelle des bibliothèques. La recherche de marqueurs de provenance dans les fichiers Python n'a signalé qu'une phrase de `tests/conftest.py` indiquant que les scénarios ne dérivent pas d'un portefeuille réel (faux positif sur « adapted from »).
+
+L'inventaire des fichiers suivis n'a retourné aucun résultat pour les motifs recherchés de bibliothèques compilées, environnements virtuels, archives, ressources graphiques, polices ou PDF. Il s'agit de recherches ciblées, non d'une preuve exhaustive de provenance. Les licences déclarées par les distributions de l'environnement Windows Python 3.14.6 ont été examinées, dont les cas suivants :
+
+| Composant | Licence ou conditions documentées dans la revue |
+|---|---|
+| PySide6 et Shiboken6 | Déclarations LGPL/GPL ; imports directs relevés dans QtCore, QtGui et QtWidgets ; aucun de ces trois modules dans la liste des modules exclusivement GPLv3 de Qt 6.12 |
+| pypdfium2 | Apache-2.0 / BSD-3-Clause et licences applicables aux composants PDFium |
+| cycler | BSD-3-Clause |
+| kiwisolver | BSD modifiée |
+| Matplotlib | Licence inspirée de la PSF |
+| NumPy, pandas, Pillow, openpyxl, pypdf, pdfplumber, ReportLab | Déclarations de licence examinées dans les métadonnées locales ; elles ne couvrent pas à elles seules tous les composants internes |
+
+Références des éditeurs et projets consultées le 20 décembre 2026 :
+
+- [Qt 6.12 — choix de licence et modules exclusivement GPLv3](https://doc.qt.io/qt-6/licensing.html).
+- [Qt — obligations GPL et LGPL](https://www.qt.io/development/open-source-lgpl-obligations).
+- [pypdfium2 5.15.2 — licences](https://pypi.org/project/pypdfium2/5.15.2/).
+- [Matplotlib — licence](https://matplotlib.org/stable/project/license.html).
+- [cycler — licence](https://github.com/matplotlib/cycler/blob/main/LICENSE).
+- [kiwisolver — déclarations de licence](https://github.com/nucleic/kiwi/blob/main/pyproject.toml).
+
+Le périmètre retenu pour la publication est celui des sources du projet, avec installation séparée des dépendances. Les droits réservés par le titulaire concernent les éléments originaux ; ils ne changent pas les licences des composants tiers. Cette revue technique n'est ni une attestation exhaustive des droits d'auteur ni une certification juridique. Une distribution de binaires, d'environnements ou de composants tiers, ou un changement de modules, nécessiterait de réexaminer les obligations applicables.
+
+### État de livraison de la version actuelle
+
+Les résultats ci-dessus portent sur le commit testé `7917245` et les trois commits existants lors de la revue. Ils ne valident pas encore l'archive issue de la présente actualisation documentaire. La revue du diff final, le nouveau contrôle du contenu et de l'historique, la régénération du ZIP, son CRC et SHA-256, l'audit de confidentialité et de livraison, le manifeste et la concordance avec le commit de livraison restent à réaliser. Le prochain résultat CI doit être examiné si une nouvelle exécution est déclenchée. La publication doit rester privée jusqu'au feu vert explicite du titulaire.
+
+Le 20 décembre 2026, le titulaire a confirmé le périmètre de publication : qualification WSL 2 historique, CI Ubuntu actuelle validée, analyses réelles validées localement sans comparaison indépendante revendiquée, publication des sources et démonstrations exclusivement synthétiques. Aucune nouvelle campagne WSL 2 ou comparaison indépendante des analyses réelles n'est exigée dans ce périmètre. La sauvegarde documentaire du commit 7917245 a été créée hors dépôt, son intégrité ZIP vérifiée et son SHA-256 calculé.
+
+## Historique — qualifications antérieures
+
+Les sections historiques ci-dessous conservent les résultats, limites et listes de contrôles au moment des versions concernées. Leurs tâches non cochées et leurs anciennes propositions de licence ne décrivent pas l'état actuel de la v3.0.54.1 ; se référer à la section actuelle et à [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
 # Qualification v3.0.54 — 17 décembre 2026
 
@@ -322,34 +422,7 @@ Examiner les alertes pip-audit sans les masquer.
 
 Tester l'interface Windows manuellement.
 
-### Qualification du 19 décembre 2026 — v3.0.54.1
-
-Première exécution de la matrice GitHub Actions :
-
-- 12 configurations exécutées.
-- 9 jobs réussis.
-- 3 jobs en échec lors de l'audit des dépendances
-  sous Python 3.11 (setuptools).
-
-Mesures correctives :
-
-- setuptools >= 84.1.0.
-- Pillow >= 13.0.0.
-- Python 3.11 minimum.
-
-Qualification locale après correction :
-
-- Windows avec Python 3.14.6.
-- setuptools 84.2.1 et Pillow 13.0.0.
-- 351 tests réussis, 1 ignoré, aucun échec.
-- pip check : aucune dépendance incompatible détectée.
-- pip-audit : aucune vulnérabilité connue détectée
-  dans le relevé complet des dépendances.
-- Génération des données synthétiques validée.
-- Export des rapports Excel et PDF validé.
-
-Une nouvelle exécution complète de la matrice CI
-est requise avant publication.
+Les résultats de la CI de la v3.0.54.1 sont présentés dans la section actuelle en tête du document.
 
 ## 10. Licence
 
